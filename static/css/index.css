@@ -260,6 +260,62 @@ body {
   margin: 0 auto;
 }
 
+/* Qualitative Results */
+.qual-scenario {
+  margin-bottom: 2.5rem;
+}
+
+.qual-scenario-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+}
+
+.qual-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.qual-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.qual-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.qual-label-ours {
+  color: var(--primary-color);
+}
+
+.qual-col img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+@media screen and (max-width: 768px) {
+  .qual-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .qual-scenario {
+    margin-bottom: 2rem;
+  }
+}
+
 /* Ablation Study two-column grid */
 .ablation-grid {
   display: grid;

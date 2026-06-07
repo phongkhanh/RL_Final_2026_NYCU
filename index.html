@@ -219,9 +219,8 @@
                       </a>
                     </span>
 
-                  <!-- TODO: Replace with your GitHub repository URL -->
                   <span class="link-block">
-                    <a href="https://github.com/lumino33/RL_Final_2026_NYCU" target="_blank"
+                    <a href="https://github.com/phongkhanh/Feedback-Guided-Reinforcement-Learning" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fab fa-github"></i>
@@ -266,7 +265,7 @@
         <div class="content has-text-justified">
           <!-- TODO: Replace with your paper abstract -->
           <p>
-            End-to-end autonomous driving has recently benefited from Vision-Language Models (VLMs) and diffusion-based trajectory planners, enabling stronger scene understanding and trajectory generation. ReCogDrive combines these capabilities with reinforcement learning and achieves strong performance on autonomous driving benchmarks. However, in difficult driving scenarios, reinforcement learning often suffers from reward collapse, where diverse failure trajectories receive similarly low rewards and provide weak optimization signals for policy improvement. To address this issue, we introduce a feedback-guided reinforcement learning framework that leverages a frozen InternVL3-38B teacher model to analyze failed trajectories and generate semantic feedback, including trajectory issues, reasoning, and refinement suggestions. The feedback is used to refine low-quality trajectories and provide more informative learning signals for policy optimization. Experimental results on NAVSIM demonstrate consistent improvements across both InternVL3-2B and InternVL3-8B planners, increasing PDMS from 0.8353 to 0.8586 and from 0.8451 to 0.8654, respectively. Additional analysis shows that teacher-guided refinement achieves a 61% win rate over original trajectories while reducing teacher reliance during training, highlighting the effectiveness of semantic feedback for improving diffusion-based autonomous driving policies.
+            End-to-end autonomous driving has recently benefited from Vision-Language Models (VLMs) and diffusion-based trajectory planners, enabling stronger scene understanding and trajectory generation. ReCogDrive combines these capabilities with reinforcement learning and achieves strong performance on autonomous driving benchmarks. However, reinforcement learning often suffers from reward collapse in challenging driving scenarios, where diverse failure trajectories receive similarly low rewards and provide weak optimization signals. To address this limitation, we propose a feedback-guided reinforcement learning framework that leverages a frozen InternVL3-38B teacher model to analyze failed trajectories and generate semantic feedback describing trajectory issues, underlying causes, and refinement suggestions. The generated feedback is used to refine low-quality trajectories, transforming uniformly low-reward failures into semantically meaningful supervision for policy optimization. Experiments on NAVSIM show that our approach consistently improves planning performance over the original ReCogDrive planner, increasing PDMS from 0.8353 to 0.8586 for InternVL3-2B and from 0.8451 to 0.8654 for InternVL3-8B. Further analysis demonstrates that teacher-guided refinement achieves a 61% win rate over original trajectories, highlighting the effectiveness of semantic feedback for improving diffusion-based autonomous driving policies.
           </p>
         </div>
       </div>
@@ -331,7 +330,7 @@
             <td><strong>0.9791</strong></td>
             <td><strong>0.9387</strong></td>
             <td><strong>0.9419</strong></td>
-            <td><strong>1.000</strong></td>
+            <td>1.000</td>
             <td><strong>0.8052</strong></td>
             <td>0.9644</td>
             <td><strong>0.8586</strong></td>
@@ -351,7 +350,7 @@
             <td><strong>0.9791</strong></td>
             <td><strong>0.9457</strong></td>
             <td><strong>0.9411</strong></td>
-            <td><strong>1.000</strong></td>
+            <td>1.000</td>
             <td><strong>0.8136</strong></td>
             <td>0.9698</td>
             <td><strong>0.8654</strong></td>
@@ -367,6 +366,58 @@
   </div>
 </section>
 <!-- End Results -->
+
+
+<!-- Qualitative Results -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Qualitative Results</h2>
+
+    <!-- Scenario A -->
+    <div class="qual-scenario">
+      <h3 class="qual-scenario-title">Scenario A</h3>
+      <div class="qual-pair">
+        <div class="qual-col">
+          <p class="qual-label">Baseline RL</p>
+          <img src="static/images/35bc469fdde35a17__baseline.png"
+               alt="Scenario A — Baseline RL trajectory"
+               loading="lazy">
+        </div>
+        <div class="qual-col">
+          <p class="qual-label qual-label-ours">Feedback-Guided RL (Ours)</p>
+          <img src="static/images/35bc469fdde35a17__ours.png"
+               alt="Scenario A — Feedback-Guided RL trajectory"
+               loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenario B -->
+    <div class="qual-scenario">
+      <h3 class="qual-scenario-title">Scenario B</h3>
+      <div class="qual-pair">
+        <div class="qual-col">
+          <p class="qual-label">Baseline RL</p>
+          <img src="static/images/2b352a08cb3b59ea__baseline.png"
+               alt="Scenario B — Baseline RL trajectory"
+               loading="lazy">
+        </div>
+        <div class="qual-col">
+          <p class="qual-label qual-label-ours">Feedback-Guided RL (Ours)</p>
+          <img src="static/images/2b352a08cb3b59ea__ours.png"
+               alt="Scenario B — Feedback-Guided RL trajectory"
+               loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <p class="results-table-caption">
+      Qualitative comparison between the baseline RL planner and our feedback-guided RL framework. Teacher feedback improves safety-critical planning by reducing collision/TTC failures and enhancing drivable-area compliance, resulting in safer and more reliable trajectories across challenging driving scenarios.
+    </p>
+
+  </div>
+</section>
+<!-- End Qualitative Results -->
 
 
 <!-- Ablation Study -->
@@ -432,6 +483,24 @@
 
 
 
+
+
+<!-- Conclusion -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Conclusion</h2>
+        <div class="content has-text-justified">
+
+            We demonstrate that semantic teacher feedback provides an effective mechanism for overcoming reward collapse in diffusion-based autonomous driving. By refining failed trajectories before policy optimization, the proposed framework consistently improves planning performance across multiple ReCogDrive planners while reducing teacher dependence during training.
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Conclusion -->
 
 
 <!--BibTex citation -->
