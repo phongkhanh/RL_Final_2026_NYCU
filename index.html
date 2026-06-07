@@ -85,15 +85,11 @@
   <link rel="stylesheet" href="static/css/index.css">
   
   <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
+
   <!-- Fallback for browsers that don't support preload -->
   <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
     <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   </noscript>
@@ -105,8 +101,6 @@
   <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
   <script defer src="static/js/index.js"></script>
   
   <!-- Structured Data for Academic Papers -->
@@ -244,23 +238,24 @@
 </section>
 
 
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <!-- TODO: Replace with your teaser video -->
-      <!-- <video poster="" id="tree" autoplay controls muted loop height="100%" preload="metadata"> -->
-        <!-- TODO: Add your video file path here -->
-        <!-- <source src="static/videos/banner_video.mp4" type="video/mp4"> -->
-      <!-- </video> -->
-      <!-- TODO: Replace with your video description -->
-      <h2 class="subtitle has-text-centered">
-        Project summary: Fail in simulation. Reflect on the cause. Succeed in reality. 
-      </h2>
+<!-- Hero Figure -->
+<section class="section hero-figure-section">
+  <div class="container hero-figure-container">
+    <figure class="hero-figure-image-wrap">
+      <img src="static/images/figure_1.png"
+           alt="Teacher-Guided Trajectory Refinement for Policy Learning"
+           loading="lazy">
+    </figure>
+    <div class="hero-figure-caption">
+      <h2 class="hero-figure-title">Teacher-Guided Trajectory Refinement for Policy Learning</h2>
+      <p class="hero-figure-desc">
+        A frozen InternVL3-38B teacher analyzes failed trajectories, generates semantic feedback,
+        and refines trajectories to provide more informative optimization signals for RL training.
+      </p>
     </div>
   </div>
 </section>
-<!-- End teaser video -->
+<!-- End Hero Figure -->
 
 <!-- Paper abstract -->
 <section class="section hero is-light">
@@ -271,7 +266,7 @@
         <div class="content has-text-justified">
           <!-- TODO: Replace with your paper abstract -->
           <p>
-            End-to-end autonomous driving has recently benefited from Vision-Language Models (VLMs) and diffusion-based trajectory planners, enabling stronger reasoning and more reliable decision making. ReCogDrive combines these components with reinforcement learning and achieves state-of-the-art performance on autonomous driving benchmarks. However, the framework still suffers from two limitations: the lack of failure-aware learning and limited exploration during policy optimization. To address these issues, we introduce a failure-aware feedback mechanism that provides semantic explanations for unsuccessful behaviors and an ambiguity-driven trajectory selection strategy that promotes more informative exploration. Experimental results show that the proposed improvements consistently enhance driving performance and robustness, demonstrating the effectiveness of combining explicit failure feedback with exploration-oriented reinforcement learning for diffusion-based autonomous driving systems.
+            End-to-end autonomous driving has recently benefited from Vision-Language Models (VLMs) and diffusion-based trajectory planners, enabling stronger scene understanding and trajectory generation. ReCogDrive combines these capabilities with reinforcement learning and achieves strong performance on autonomous driving benchmarks. However, in difficult driving scenarios, reinforcement learning often suffers from reward collapse, where diverse failure trajectories receive similarly low rewards and provide weak optimization signals for policy improvement. To address this issue, we introduce a feedback-guided reinforcement learning framework that leverages a frozen InternVL3-38B teacher model to analyze failed trajectories and generate semantic feedback, including trajectory issues, reasoning, and refinement suggestions. The feedback is used to refine low-quality trajectories and provide more informative learning signals for policy optimization. Experimental results on NAVSIM demonstrate consistent improvements across both InternVL3-2B and InternVL3-8B planners, increasing PDMS from 0.8353 to 0.8586 and from 0.8451 to 0.8654, respectively. Additional analysis shows that teacher-guided refinement achieves a 61% win rate over original trajectories while reducing teacher reliance during training, highlighting the effectiveness of semantic feedback for improving diffusion-based autonomous driving policies.
           </p>
         </div>
       </div>
@@ -282,217 +277,155 @@
 
 
 
-<!-- Baseline: ReCogDrive -->
+<!-- Method Overview -->
 <section class="section">
   <div class="container is-max-desktop">
-<h2 class="title is-3">Baseline: ReCogDrive</h2>
-<!-- <div class="content has-text-justified">
-  <p>
-    ReCogDrive [1] is a cognitive autonomous driving framework that integrates
-    Vision-Language Models, diffusion-based trajectory planning, and
-    reinforcement learning. The framework bridges high-level reasoning and
-    continuous control, enabling safer and more robust driving behaviors in
-    complex traffic scenarios.
-  </p>
-</div> -->
-
-<div id="results-carousel" class="carousel results-carousel">
-
-  <div class="item">
-    <img src="static/images/recogdrive_framework.png"
-         alt="ReCogDrive Overview"
-         loading="lazy"/>
-    <h2 class="subtitle has-text-justified">
-      <strong>Overview of ReCogDrive.</strong> 
-      ReCogDrive is an end-to-end autonomous driving framework that integrates Vision-Language Models with diffusion-based trajectory planning. The model first performs high-level reasoning about the driving scene and generates cognitive tokens that capture perception, prediction, and planning information. These tokens are then used to guide a diffusion planner, enabling the generation of safe, smooth, and physically feasible driving trajectories.
-    </h2>
-  </div>
-
-  <div class="item">
-    <img src="static/images/training_and_model.png"
-         alt="Training and Model"
-         loading="lazy"/>
-    <h2 class="subtitle has-text-justified">
-      <strong>Training Pipeline and Model Architecture.</strong> 
-      ReCogDrive combines a Vision-Language Model (VLM) with a diffusion-based trajectory planner, where cognitive tokens generated by the VLM guide the denoising process. The framework is trained in three stages: Driving Pre-training for cognitive understanding, Imitation Learning for trajectory generation, and Reinforcement Learning for policy optimization. A Lightning Diffusion Transformer then integrates cognitive tokens, ego states, and historical actions to generate safe and feasible future trajectories.
-    </h2>
-  </div>
-
-  <div class="item">
-    <img src="static/images/limitation_1.png"
-         alt="Limitation 1"
-         loading="lazy"/>
-    <h2 class="subtitle has-text-justified">
-      <strong>Limitation 1: Lack of Failure-aware Learning.</strong>
-      ReCogDrive relies solely on scalar rewards from the simulator to optimize its policy. While the model can identify unsuccessful trajectories, it lacks explicit information about the underlying causes of failure, such as collisions, lane deviations, or unsafe maneuvers. As a result, policy updates become less informative, limiting the model's ability to learn robust behaviors in challenging scenarios.
-    </h2>
-
-    <hr>
-
-    <img src="static/images/limitation_2.png"
-         alt="Limitation 2"
-         loading="lazy"/>
-    <h2 class="subtitle has-text-justified">
-      <strong>Limitation 2: Limited Exploration in RL Optimization.</strong> 
-      ReCogDrive relies on DiffGRPO to optimize trajectories, but the diffusion planner often generates highly similar trajectories within the same scenario. As a result, the reward variance becomes very small, leading to weak advantage signals and ineffective policy updates. This limited exploration prevents the policy from discovering better driving behaviors and reduces the effectiveness of reinforcement learning.
-    </h2>
-  </div>
-
-</div>
+    <h2 class="title is-3">Method Overview</h2>
+    <div class="method-figure-wrap">
+      <img src="static/images/figure_2.png"
+           alt="Method Overview"
+           loading="lazy">
+    </div>
+    <p class="method-figure-caption">
+      Our framework augments ReCogDrive with a frozen InternVL3-38B teacher that selectively refines failed trajectories and provides informative supervision for RL optimization.
+    </p>
   </div>
 </section>
-<!-- End Baseline: ReCogDrive -->
-
-
-<!-- Proposed Method -->
-
-<section class="section">
-  <div class="container is-max-desktop">
-<h2 class="title is-3">Proposed Method</h2>
-
-<div class="content has-text-justified">
-  <p>
-    To address the limitations of ReCogDrive, we introduce two complementary improvements.
-    The first focuses on failure-aware learning by leveraging teacher feedback to provide
-    semantic explanations for unsuccessful behaviors. The second enhances exploration during
-    reinforcement learning through ambiguity-driven trajectory selection, enabling the policy
-    to learn from more informative driving scenarios.
-  </p>
-</div>
-
-<!-- Method 1 -->
-<div class="columns is-vcentered mt-6">
-  <div class="column is-half">
-    <h3 class="title is-4">Failure-Aware Teacher Feedback</h3>
-    <div class="content has-text-justified">
-      <p>
-        The original ReCogDrive framework relies solely on scalar rewards,
-        making it difficult for the policy to understand why a trajectory
-        fails. We introduce a teacher model that analyzes unsuccessful
-        behaviors and provides semantic feedback such as collision risk,
-        lane deviation, or unsafe maneuvers. This feedback is then used
-        to regenerate trajectories and guide policy optimization,
-        allowing the agent to learn corrective behaviors rather than
-        only receiving sparse reward signals.
-      </p>
-    </div>
-  </div>
-
-  <div class="column is-half">
-    <img
-      src="static/images/solution_1.png"
-      alt="Failure-aware teacher feedback"
-      loading="lazy">
-  </div>
-
-</div>
-
-<!-- Method 2 -->
-<div class="columns is-vcentered mt-6">
-  <div class="column is-half">
-    <h3 class="title is-4">Ambiguity-Driven Exploration</h3>
-    <div class="content has-text-justified">
-      <p>
-        Diffusion-based planners often generate highly similar trajectories,
-        resulting in weak policy gradients and limited exploration. To
-        address this issue, we generate multiple candidate trajectories and
-        prioritize ambiguous samples that contain richer learning signals.
-        By focusing on informative scenarios where different behaviors lead
-        to different outcomes, the reinforcement learning process receives
-        stronger supervision and can discover more robust driving policies.
-      </p>
-    </div>
-  </div>
-
-  <div class="column is-half">
-    <img
-      src="static/images/solution_2.png"
-      alt="Ambiguity-driven exploration"
-      loading="lazy">
-  </div>
-</div>
-  </div>
-</section>
-<!-- End Proposed Method -->
-
+<!-- End Method Overview -->
 
 
 <!-- Results -->
-
 <section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Results</h2>
 
-    <div class="columns is-centered">
-      <div class="column is-three-quarters">
+    <h3 class="title is-4 results-subtitle">Main Results</h3>
 
-        <table class="table is-striped is-hoverable is-fullwidth">
-          <thead>
-            <tr>
-              <th>Method</th>
-              <th>PDMS ↑</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td>ReCogDrive (2B)</td>
-              <td>0.8197</td>
-            </tr>
-            <tr>
-              <td>ReCogDrive + RL (2B)</td>
-              <td>0.8623</td>
-            </tr>
-            <tr>
-              <td>ReCogDrive + RL + Ambiguous Samples (2B)</td>
-              <td><strong>0.8703</strong></td>
-            </tr>
-
-            <tr>
-              <td>ReCogDrive (8B)</td>
-              <td>0.8144</td>
-            </tr>
-            <tr>
-              <td>ReCogDrive + RL (8B)</td>
-              <td>0.8543</td>
-            </tr>
-            <tr>
-              <td>ReCogDrive + RL + Ambiguous Samples (8B)</td>
-              <td><strong>0.8694</strong></td>
-            </tr>
-          </tbody>
-        </table>
-
-      </div>
+    <div class="results-table-wrap">
+      <table class="table is-striped is-hoverable is-fullwidth results-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>NC ↑</th>
+            <th>DAC ↑</th>
+            <th>TTC ↑</th>
+            <th>CF ↑</th>
+            <th>EP ↑</th>
+            <th>DDC ↑</th>
+            <th>PDMS ↑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Baseline (2B)</td>
+            <td>0.9718</td>
+            <td>0.9168</td>
+            <td>0.9312</td>
+            <td>1.000</td>
+            <td>0.7921</td>
+            <td><strong>0.9680</strong></td>
+            <td>0.8353</td>
+          </tr>
+          <tr>
+            <td>Ours (2B)</td>
+            <td><strong>0.9791</strong></td>
+            <td><strong>0.9387</strong></td>
+            <td><strong>0.9419</strong></td>
+            <td><strong>1.000</strong></td>
+            <td><strong>0.8052</strong></td>
+            <td>0.9644</td>
+            <td><strong>0.8586</strong></td>
+          </tr>
+          <tr>
+            <td>Baseline (8B)</td>
+            <td>0.9773</td>
+            <td>0.9284</td>
+            <td>0.9385</td>
+            <td>1.000</td>
+            <td>0.7907</td>
+            <td><strong>0.9713</strong></td>
+            <td>0.8451</td>
+          </tr>
+          <tr>
+            <td>Ours (8B)</td>
+            <td><strong>0.9791</strong></td>
+            <td><strong>0.9457</strong></td>
+            <td><strong>0.9411</strong></td>
+            <td><strong>1.000</strong></td>
+            <td><strong>0.8136</strong></td>
+            <td>0.9698</td>
+            <td><strong>0.8654</strong></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  
-    <div class="content has-text-justified">
-      <p>
-        We evaluate the proposed improvements on top of the ReCogDrive baseline.
-        The results demonstrate that both reinforcement learning and ambiguity-driven
-        trajectory selection consistently improve driving performance, leading to
-        higher PDMS scores across different model scales.
-      </p>
-    </div>
 
-    <div class="content has-text-centered">
-      <img src="static/images/result_1.png"
-          alt="Ambiguity-Driven Exploration"
-          loading="lazy"
-          style="max-width:100%;">
-
-      <p class="has-text-justified mt-4">
-        <strong>Figure 7: Illustration of Ambiguity-Driven Exploration.</strong>
-        Easy groups provide limited learning signals due to low trajectory diversity, 
-        while difficult groups often suffer from collapsed rewards. 
-        Ambiguous groups contain both successful and failed trajectories, 
-        generating stronger reward differences and enabling more effective DiffGRPO optimization.
-      </p>
-    </div>
+    <p class="results-table-caption">
+      Teacher-guided reinforcement learning consistently improves planning performance across both InternVL3-2B and InternVL3-8B planners, achieving the highest PDMS scores and stronger safety-related metrics.
+    </p>
 
   </div>
 </section>
 <!-- End Results -->
+
+
+<!-- Ablation Study -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Ablation Study</h2>
+
+    <div class="ablation-grid">
+
+      <!-- Left: ablation table -->
+      <div class="ablation-col">
+        <h3 class="ablation-col-title">Ablation on Training Strategy</h3>
+        <div class="results-table-wrap">
+          <table class="table is-striped is-hoverable is-fullwidth results-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>PDMS ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Supervised Only</td>
+                <td>0.8135</td>
+              </tr>
+              <tr>
+                <td>RL without Feedback</td>
+                <td>0.8451</td>
+              </tr>
+              <tr class="ablation-best-row">
+                <td>RL with Feedback ✓</td>
+                <td><strong>0.8654</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ablation-col-caption">
+          Teacher-guided trajectory refinement provides additional performance gains beyond
+          standard reinforcement learning.
+        </p>
+      </div>
+
+      <!-- Right: trigger rate figure -->
+      <div class="ablation-col">
+        <h3 class="ablation-col-title">Teacher Trigger Rate</h3>
+        <img src="static/images/figure_3.png"
+             alt="Teacher Trigger Rate"
+             class="ablation-figure"
+             loading="lazy">
+        <p class="ablation-col-caption">
+          Teacher invocation frequency decreases from 10% to 1.6%, while refined trajectories
+          outperform original trajectories in 61% of teacher interactions.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- End Ablation Study -->
 
 
 
@@ -511,11 +444,10 @@
           <span class="copy-text">Copy</span>
         </button>
       </div>
-      <pre id="bibtex-code"><code>@article{li2025recogdrive,
-  title={Recogdrive: A reinforced cognitive framework for end-to-end autonomous driving},
-  author={Li, Yongkang and Xiong, Kaixin and Guo, Xiangyu and Li, Fang and Yan, Sixu and Xu, Gangwei and Zhou, Lijun and Chen, Long and Sun, Haiyang and Wang, Bing and others},
-  journal={arXiv preprint arXiv:2506.08052},
-  year={2025}
+      <pre id="bibtex-code"><code>@misc{bui2026feedbackrl,
+  title={Feedback-Guided Reinforcement Learning for Diffusion-Based Autonomous Driving},
+  author={Khanh-Phong Bui and Dinh-Hung Le and Yin-Yu Hsu},
+  year={2026}
 }</code></pre>
     </div>
 </section>
