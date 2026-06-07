@@ -263,8 +263,8 @@ body {
 /* Ablation Study two-column grid */
 .ablation-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
+  grid-template-columns: 58fr 42fr;
+  gap: 2rem;
   align-items: start;
   margin-top: 1rem;
 }
@@ -279,6 +279,12 @@ body {
 
 .ablation-col .results-table-wrap {
   margin-bottom: 1rem;
+  overflow-x: visible;
+}
+
+.ablation-col .results-table {
+  min-width: unset;
+  width: 100%;
 }
 
 .ablation-figure {
